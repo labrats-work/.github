@@ -9,7 +9,7 @@ jobs:
   info:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Show repo info
         env:
           GITHUB_CONTEXT: ${{ toJson(github) }}
