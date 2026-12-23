@@ -1,0 +1,6 @@
+{
+  "name": "Release and publish image",
+  "description": "Cut a semver release on merge, then build and push the container image, on the org's own runners.",
+  "iconName": "package",
+  "categories": ["Deployment"]
+}
