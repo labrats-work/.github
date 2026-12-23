@@ -1,0 +1,65 @@
+name: Release
+
+permissions:
+  id-token: write
+  actions: write
+  contents: write
+  packages: write
+  pull-requests: write
+
+# Semver release on every merge that changes the app, then its image as
+# registry.bor.labrats.work/<owner>/<repo>:X.Y.Z (no v prefix, no moving tags).
+# List every file that ends up in the image under paths.
+on:
+  push:
+    branches:
+      - $default-branch
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'Dockerfile'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: k8s-bor-arc
+    outputs:
+      created: ${{ steps.release.outputs.created }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create release
+        id: release
+        uses: labrats-work/actions.common/semver-release@main
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  image:
+    name: Publish Image
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    runs-on: k8s-bor-arc
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release.outputs.version }}
+          fetch-depth: 0
+      - name: Build and push with buildx
+        uses: labrats-work/actions.common/buildx-build@main
+        with:
+          context: .
+          destination: registry.bor.labrats.work/${{ github.repository }}:${{ needs.release.outputs.version }}
+          cache-repo: registry.bor.labrats.work/${{ github.repository }}/cache
+          registry-user: ${{ github.actor }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}

@@ -8,6 +8,6 @@ The `.github` special repository for the `labrats-work` org. Controls the org pr
 
 - `profile/README.md` — shown at github.com/labrats-work; keep accurate
 - `workflow-templates/` — each template YAML must have a matching `.properties.json`
-- `.github/workflows/` — org-level automation
+- `CONTRIBUTING.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/` — defaults GitHub shows in every repo without its own; public, so no internal names
 
 Workflow template `$default-branch` placeholder is replaced by GitHub when applied.

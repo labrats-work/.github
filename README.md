@@ -8,7 +8,7 @@ This repository serves three roles:
 
 1. **Organization Profile** — `profile/README.md` is displayed on the labrats-work GitHub organization page.
 2. **Workflow Templates** — `workflow-templates/` provides starter workflows available to all repositories in the organization.
-3. **Org-Wide GitHub Config** — `.github/` holds workflows and settings that apply at the organization level.
+3. **Default Files** — GitHub shows `CONTRIBUTING.md`, `SECURITY.md` and `.github/ISSUE_TEMPLATE/` in every repo that has none of its own.
 
 ## Quick Start
 
@@ -28,7 +28,9 @@ This repository serves three roles:
 
 ```
 .github/
-  workflows/          # Org-level GitHub Actions workflows
+  ISSUE_TEMPLATE/     # Default issue templates for every repo
+CONTRIBUTING.md       # Default contributing guide
+SECURITY.md           # Default security policy
 profile/
   README.md           # Organization profile shown on GitHub
 workflow-templates/

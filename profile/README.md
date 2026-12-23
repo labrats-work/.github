@@ -11,8 +11,8 @@ Every repo belongs to one layer, and its name says which ([ADR-0002](https://git
 | 4 · Apps | `apps.*` | User-facing services | `apps.ai-agents`, `apps.spaces`, `apps.space-diet`, `apps.identity` |
 | 3 · Platform | `platform.*` | Per-app deployment slices | `platform.shared` |
 | 2 · Runtime | `runtime.*` | Shared cluster substrate | `runtime.k8s.bor`, `runtime.k8s.bor.gitops` |
-| 1 · Infra | `infra.*` | Hardware, network, hosts | `infra.bor`, `infra.nas-n5-pro` |
-| Support | `actions.*` `modules.*` `docs.*` | Shared CI, IaC modules, records | `actions.common`, `modules.terraform`, `docs.org` |
+| 1 · Infra | `infra.*` | Hardware, network, hosts | `infra.bor`, `infra.images` |
+| Support | `actions.*` `docs.*` | Shared CI, records | `actions.common`, `docs.org` |
 
 ## Stack
 

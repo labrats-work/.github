@@ -23,13 +23,15 @@ GitHub surfaces workflow templates from `workflow-templates/` in any repo's **Ac
 
 ## Available Templates
 
-### `repo-info`
+### `release`
 
-Dumps repository context information (name, workspace size, GitHub context JSON) on push and pull request events.
+Cuts a semver release on every merge that changes the app, then builds and pushes the container image. It uses the `semver-release` and `buildx-build` actions of [actions.common](https://github.com/labrats-work/actions.common) and runs on `k8s-bor-arc`.
 
-**Use case:** Debugging, onboarding, verifying runner environments.
+**Before use:** the repo needs a `Dockerfile` and push access to the registry.
 
-**File:** `workflow-templates/repo-info.yml`
+**File:** `workflow-templates/release.yml`
+
+The pull request gates need no template: an org ruleset runs them in every repo.
 
 ## Adding a New Template
 
