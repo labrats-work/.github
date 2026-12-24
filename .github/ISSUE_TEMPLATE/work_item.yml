@@ -1,0 +1,20 @@
+name: Work item
+description: One result somebody can check. It may take several pull requests, and it needs no parent.
+type: Task
+body:
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: What somebody can check afterwards.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A short checklist. Each line is true or false.
+      value: |
+        - [ ] 
+    validations:
+      required: true
