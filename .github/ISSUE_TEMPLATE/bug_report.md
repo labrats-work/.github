@@ -2,6 +2,7 @@
 name: Bug Report
 about: Report something that does not work as expected
 labels: bug
+type: Bug
 ---
 
 ## Description

@@ -1,0 +1,51 @@
+name: Feature
+description: One result a person can accept, delivered by 2 to 8 work items. If one item delivers it, use the work item form.
+type: Feature
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What somebody can do or see afterwards.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A short checklist. Each line is true or false; when all are true, the Feature closes.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: not
+    attributes:
+      label: Not part of this
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Size
+      description: How many work items you expect. More than 10 means several Features.
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: true
+  - type: textarea
+    id: way-back
+    attributes:
+      label: Why this risk, and the way back
+      description: What could go wrong, and how to undo it.
+    validations:
+      required: true

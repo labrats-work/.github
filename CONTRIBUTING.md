@@ -9,5 +9,5 @@ This guide applies to every `labrats-work` repository that has none of its own.
 ## Commits and pull requests
 
 - Commit messages and pull request titles use the conventional format `<type>(<scope>): <description>`. The scope is optional. An `!` before the colon marks a breaking change.
-- Every pull request has at least one label and closes the issue it was made for (`Closes #N`).
+- Every pull request has at least one label and names the issue it belongs to: `Closes #N` when it finishes the issue, `Part of #N` when more follows.
 - Never commit secrets, tokens or passwords.

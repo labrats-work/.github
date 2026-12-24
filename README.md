@@ -28,7 +28,7 @@ This repository serves three roles:
 
 ```
 .github/
-  ISSUE_TEMPLATE/     # Default issue templates for every repo
+  ISSUE_TEMPLATE/     # Default issue forms for every repo: Feature, work item, bug
 CONTRIBUTING.md       # Default contributing guide
 SECURITY.md           # Default security policy
 profile/
